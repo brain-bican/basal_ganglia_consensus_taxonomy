@@ -9,7 +9,7 @@ Table checks:
 
 Cell Ontology checks, against the SemSQL cl.db of the latest CL release:
 - cell_ontology_term_id is a CL CURIE (CL:nnnnnnn) and cell_ontology_term is
-  filled in whenever the ID is;
+  filled in whenever the ID is (a label with no ID is only a warning);
 - the term exists and is a cell type (a subclass of CL:0000000);
 - the term is not obsolete (the replacement is named, where CL gives one);
 - cell_ontology_term matches the CL label.
@@ -142,8 +142,9 @@ def check_cl_terms(rows, cl_db):
         label = r["cell_ontology_term"].strip()
         where = f"line {n} ({r['cell_set_accession']})"
         if not curie:
+            # A label with no ID is often a placeholder for a pending mapping or new term request.
             if label:
-                errors.append(f"{where}: cell_ontology_term '{label}' has no cell_ontology_term_id")
+                warnings.append(f"{where}: cell_ontology_term '{label}' has no cell_ontology_term_id")
             continue
         if not CL_CURIE.match(curie):
             errors.append(f"{where}: cell_ontology_term_id '{curie}' is not a CL CURIE (CL:nnnnnnn)")
