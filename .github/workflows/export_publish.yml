@@ -36,9 +36,6 @@ jobs:
           mkdir -p ~/.data/oaklib
           curl -L -o ~/.data/oaklib/cl.db.gz https://github.com/obophenotype/cell-ontology/releases/latest/download/cl.db.gz
 
-      - name: Google sheets to tsv
-        run: python src/google_sheets_to_tsv.py
-        
       - name: Identify JSON file and Taxonomy ID
         id: set_vars
         run: |
